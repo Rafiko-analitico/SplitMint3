@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SplitMint - Rozliczenie Wspólnych Wydatków</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="top-controls">
+            <div class="main-controls">
+                <div class="language-switcher" id="languageSwitcher">
+                    <button class="language-btn active" onclick="toggleLanguageMenu(event)" id="activeLanguageBtn">PL</button>
+                    <div class="language-options">
+                        <button class="language-btn" data-lang="pl" onclick="changeLanguage('pl')">PL</button>
+                        <button class="language-btn" data-lang="en" onclick="changeLanguage('en')">EN</button>
+                        <button class="language-btn" data-lang="es" onclick="changeLanguage('es')">ES</button>
+                    </div>
+                </div>
+                
+                <div class="theme-switcher" id="themeSwitcher">
+                    <button class="theme-btn yellow active" onclick="toggleThemeMenu(event)" id="activeThemeBtn" title="Zmień motyw"></button>
+                    <div class="theme-options" id="themeOptions">
+                        <button class="theme-btn yellow" onclick="changeTheme('yellow')" title="Żółty"></button>
+                        <button class="theme-btn purple" onclick="changeTheme('purple')" title="Fioletowy"></button>
+                        <button class="theme-btn mint" onclick="changeTheme('mint')" title="Miętowy"></button>
+                        <button class="theme-btn dark" onclick="changeTheme('dark')" title="Ciemny"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="logo">
+            <h1>
+                <span class="split-part">Split</span><span class="divider">/</span><span class="mint-part">Mint</span>
+            </h1>
+        </div>
+        
+        <!-- Ekran tworzenia projektu -->
+        <div id="createProjectScreen">
+            <div class="welcome-section">
+                <p class="tagline"></p>
+            </div>
+            
+            <div class="create-project-section">
+                <h2 id="createGroupTitle"></h2>
+                <div class="create-project-form">
+                    <input type="text" id="projectName" placeholder="">
+                    <button onclick="createProject()" class="create-btn" id="createBtn"></button>
+                </div>
+            </div>
+            
+            <div id="projectsList"></div>
+        </div>
+        
+        <!-- Ekran projektu -->
+        <div id="projectScreen" style="display: none;">
+            <div class="project-header">
+                <div>
+                    <h2 id="currentProjectName"></h2>
+                    <button onclick="backToProjects()" class="back-btn" id="backBtn"></button>
+                </div>
+                <button onclick="deleteCurrentProject()" class="delete-project-btn" id="deleteBtn"></button>
+            </div>
+            
+            <div class="input-section">
+                <h3 id="addPaymentTitle"></h3>
+                <div class="payment-form">
+                    <div class="form-row">
+                        <div class="autocomplete-wrapper">
+                            <input type="text" id="personName" placeholder="" autocomplete="off">
+                            <div id="autocompleteList" class="autocomplete-list"></div>
+                        </div>
+                        <input type="number" id="amount" placeholder="" step="0.01" min="0">
+                    </div>
+                    <div class="form-row">
+                        <input type="date" id="paymentDate">
+                        <input type="text" id="description" placeholder="">
+                    </div>
+                    <button onclick="addPayment()" class="add-payment-btn" id="addPaymentBtn"></button>
+                </div>
+            </div>
+
+            <div class="payments-section">
+                <h3 id="paymentsListTitle"></h3>
+                <div id="paymentsList"></div>
+            </div>
+
+            <div class="summary-section">
+                <button onclick="calculateSettlement()" class="calculate-btn" id="generateBtn"></button>
+                
+                <div id="summary" style="display: none;">
+                    <h3 id="summaryTitle"></h3>
+                    <div id="summaryContent"></div>
+                    
+                    <h3 id="settlementsTitle"></h3>
+                    <div id="settlements"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
